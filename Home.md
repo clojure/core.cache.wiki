@@ -1,1 +1,37 @@
-Welcome to the core.cache wiki!
+core.cache
+==========
+
+## Table of Topics
+
+* [Including core.cache in your projects](Including)
+* [Example usages of core.cache](Using)
+* [Creating custom caches](Extending)
+* [Building core.cache](Building)
+
+## Overview
+
+core.cache is a new Clojure contrib library providing the following features:
+
+* An underlying `CacheProtocol` used as the base abstraction for implementing new synchronous caches
+
+* A `defcache` macro for hooking your `CacheProtocol` implementations into the Clojure associative data capabilities.
+
+* Immutable implementations of some basic caching strategies
+  - First-in-first-out (FIFOCache)
+  - Least-recently-used (LRUCache)
+  - Least-used (LUCache)
+  - Time-to-live (TTLCache)
+  - Naive cache (BasicCache)
+
+* Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm (LIRSCache) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
+
+* Factory functions for each existing cache type
+
+core.cache is based on a library named Clache, found at http://github.com/fogus/clache that is planned for deprecation.
+
+## Places
+
+* [Source code](https://github.com/clojure/core.cache)
+* [Ticket system](http://dev.clojure.org/jira/browse/CCACHE)
+* [Announcement](http://groups.google.com/group/clojure/browse_frm/thread/69d08572ab265dc7)
+* [Examples and documentation](http://github.com/clojure/core.cache/wiki)
