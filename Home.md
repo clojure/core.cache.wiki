@@ -17,11 +17,11 @@ core.cache is a new Clojure contrib library providing the following features:
 * A `defcache` macro for hooking your `CacheProtocol` implementations into the Clojure associative data capabilities.
 
 * Immutable implementations of some basic caching strategies
-  - First-in-first-out (FIFOCache)
-  - Least-recently-used (LRUCache)
-  - Least-used (LUCache)
-  - Time-to-live (TTLCache)
-  - Naive cache (BasicCache)
+  - [First-in-first-out](FIFO)
+  - [Least-recently-used](LRU)
+  - [Least-used](LU)
+  - [Time-to-live](TTL)
+  - [Naive cache](Naive)
 
 * Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm (LIRSCache) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
 
