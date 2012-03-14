@@ -6,7 +6,7 @@ The least-recently-used cache is one that evicts items that are used least frequ
 General usage
 -------------
 
-To create a core.cache `LruCache` instance you can do the following:
+To create a core.cache `LRUCache` instance you can do the following:
 
 ```clojure
     (ns your.lib 

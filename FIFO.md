@@ -4,7 +4,7 @@ A First-In-First-Out cache is one that uses queuing logic for its backing store,
 
 ## General use
 
-To create a core.cache `FifoCache` instance you can do the following:
+To create a core.cache `FIFOCache` instance you can do the following:
 
 ```clojure
     (ns your.lib 
@@ -27,7 +27,7 @@ However, adding one more element should evict one element, and indeed it does:
     ;=> {:z 42, :c 3, :b 2}
 ```
 
-Like all of the implementations in core.cache, `FifoCache` instances operate like regular maps and are immutable.
+Like all of the implementations in core.cache, `FIFOCache` instances operate like regular maps and are immutable.
 
 ## FIFO cache use cases
 
