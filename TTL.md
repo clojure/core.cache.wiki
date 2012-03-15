@@ -33,7 +33,7 @@ At this point the cache is fresh and younger than one second (depending on how f
 At this point the operation of the TTL cache is exposed.  As you see, sleeping in between adding the keys `:a` and `:b` causes them to be evicted on the next insertion.
 
 
-LU cache use cases
-------------------
+TTL cache use cases
+--------------------
 
 TODO
