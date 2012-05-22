@@ -12,7 +12,7 @@ To create a core.cache `LUCache` instance you can do the following:
     (ns your.lib 
       (:require [clojure.core.cache :as cache]))
 	
-    (def C (cache/lu-cache-factory {} :limit 2))
+    (def C (cache/lu-cache-factory 2 {}))
     
     (-> C (assoc :a 1) (assoc :b 2))
 	;=> {:a 1, :b 2}
