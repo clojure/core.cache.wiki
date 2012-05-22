@@ -10,7 +10,7 @@ To create a core.cache `FIFOCache` instance you can do the following:
     (ns your.lib 
       (:require [clojure.core.cache :as cache]))
 	
-    (def C (cache/fifo-cache-factory {:a 1, :b 2} :limit 3))
+    (def C (cache/fifo-cache-factory 3 {:a 1, :b 2}))
 ```
 
 The cache instance `C` is initialized with the seed map `{:a 1, :b 2}` and a queue limit of `3`,  For your own purposes `2` is probably too small, but it's fine for the purpose of illustration.  Since the queue limit was set to `3` you might expect that adding another element to the cache would insert a 3rd element, and indeed that is the case:
