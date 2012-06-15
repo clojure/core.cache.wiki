@@ -1,12 +1,12 @@
 TTL cache
 ==========
 
-The time-to-live cache is one that evicts items that are older than a time threshold (in milliseconds).
+The time-to-live cache is one that evicts items that are older than a time-to-live threshold (in milliseconds).
 
 General usage
 -------------
 
-To create a core.cache `TTLCache` instance you can do the following:
+To create a core.cache `TTLCache` instance you should *always* use its associated constructor function `ttl-cache-factory` with an optional `:ttl` parameter:
 
 ```clojure
     (ns your.lib 
@@ -17,8 +17,10 @@ To create a core.cache `TTLCache` instance you can do the following:
     (-> C (assoc :a 1) (assoc :b 2))
 	;=> {:a 1, :b 2}
 ```
-	
-At this point the cache is fresh and younger than one second (depending on how fast you read that is), but if you execute yet another call the story will change:
+
+*note: the default `:ttl` value is 2 seconds*
+
+At this point the cache is fresh and younger than one second (that is, depending on how fast you read), but if you execute yet another call the story will change:
 
 ```clojure
     (defn sleepy [e t] (Thread/sleep t) e)

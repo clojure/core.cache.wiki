@@ -1,24 +1,26 @@
 LU cache
 =========
 
-The least-used cache is one that evicts items that are used least frequently once its limit has been exceeded.  
+The least-used cache is one that evicts items that are used least frequently once its threshold has been exceeded.  
 
 General usage
 -------------
 
-To create a core.cache `LUCache` instance you can do the following:
+To create a core.cache `LUCache` instance you should *always* use its associated constructor function `lu-cache-factory` with an optional `:threshold` parameter:
 
 ```clojure
     (ns your.lib 
       (:require [clojure.core.cache :as cache]))
 	
-    (def C (cache/lu-cache-factory {} :limit 2))
+    (def C (cache/lu-cache-factory {} :threshold 2))
     
     (-> C (assoc :a 1) (assoc :b 2))
 	;=> {:a 1, :b 2}
 ```
+
+*note: the default `:threshold` value is 32*
 	
-At this point the cache has not yet crossed the set limit of `2`, but if you execute yet another call the story will change:
+At this point the cache has not yet crossed the item threshold of `2`, but if you execute yet another call the story will change:
 
 ```clojure
     (-> C (assoc :a 1) (assoc :b 2) (assoc :c 3))
