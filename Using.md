@@ -20,9 +20,8 @@ To ensure the proper cache policies are followed for each specific type, the fol
 
 ```clojure
 (if (cache/has? C :c)     ;; has? checks that the cache contains an item
-  (cache/hit C :c)        ;; hit signifies that the item was found
-  (cache/miss C :c 42))   ;; miss returns a new cache with the new item 
-                          ;; and without evicted entries
+  (cache/hit C :c)        ;; hit returns a cache with any relevant internal information updated
+  (cache/miss C :c 42))   ;; miss returns a new cache with the new item and without evicted entries
 	
 ;=> {:a 1, :b 2, :c 42}
 ```
