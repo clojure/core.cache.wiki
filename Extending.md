@@ -91,13 +91,13 @@ The `hit` method in this case is trivial, it just returns the instance itself.  
     (let [size (count cache)]
       (if (<= size threshold)
         (LameCache. (assoc cache item result)
-        			(conj ks item)
-        			threshold)
+                    (conj ks item)
+                    threshold)
         (let [new-cache (dissoc cache (first ks))
               new-keys  (dissoc ks item)]
           (LameCache. (assoc new-cache item result)
-          			  (conj item new-keys)
-          			  threshold)))))
+                      (conj item new-keys)
+                      threshold)))))
 ```
 
 The `miss` method is where all the action takes place.  That is, if the size of the base `cache` is less than the `threshold` then the cached value is staored in the base `cache` and its key in the `ks` set.  However, if the threshold was breached then the first key in the `ks` set is removed from the base `cache` and `ks` and a new `LameCache` instance is returned with the new key and value added to `cache` and `ks`.
