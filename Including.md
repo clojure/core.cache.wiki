@@ -4,7 +4,7 @@ Including core.cache in your projects
 The core.cache releases and snapshots are stored in the following repositories:
 
  * Release versions: [Maven Central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.clojure%22%20AND%20a%3A%22core.cache%22)
- * Snapshot versions: [Sonatype](https://oss.sonatype.org/index.html#nexus-search;gav~org.clojure~core.cache~~~)
+ * Snapshot versions: [Sonatype](https://oss.sonatype.org/index.html#nexus-search;gav~org.clojure~core.cache~~~) (url at <http://oss.sonatype.org/content/repositories/snapshots>)
 
 ## Leiningen
 
