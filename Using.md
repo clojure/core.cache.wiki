@@ -19,9 +19,10 @@ Next you should create an instance of a specific cache type, optionally seeded:
 To ensure the proper cache policies are followed for each specific type, the following `has?->hit,miss` pattern should be used:
 
 ```clojure
-	(if (cache/has? C :c)
-	  (cache/hit C :c)
-	  (cache/miss C :c 42))
+	(if (cache/has? C :c)     ;; has? checks that the cache contains an item
+	  (cache/hit C :c)        ;; hit signifies that the item was found
+	  (cache/miss C :c 42))   ;; miss returns a new cache with the new item 
+                                  ;; and without evicted entries
 	
 	;=> {:a 1, :b 2, :c 42}
 ```
