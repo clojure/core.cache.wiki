@@ -14,23 +14,23 @@ To create a core.cache `FIFOCache` instance you should *always* use its associat
     (ns your.lib
       (:require [clojure.core.cache :as cache]))
 	
-    (def C (cache/fifo-cache-factory {:a 1, :b 2} :threshold 3))
+    (def C (cache/fifo-cache-factory {:a 1, :b 2, :c 3} :threshold 3))
 ```
 
 *note: the default `:threshold` value is 32*
 
-The cache instance `C` is initialized with the seed map `{:a 1, :b 2}` and a queue threshold of `3`,  For your own purposes `2` is probably too small, but it's fine for the purpose of illustration.  Since the queue threshold was set to `3` you might expect that adding another element to the cache would insert a 3rd element, and indeed that is the case:
+The cache instance `C` is initialized with the seed map `{:a 1, :b 2}` and a queue threshold of `3`,  For your own purposes `2` is probably too small, but it's fine for the purpose of illustration.  Since the queue threshold was set to `3` adding one more element should evict the first element added `:a`; and indeed it does:
 
 ```clojure
-    (assoc C :c 42)
-    ;=> {:a 1, :b 2, :c 3}
+    (assoc C :d 42)
+    ;=> {:c 3, :b 2, :d 42}
 ```
 
-However, adding one more element should evict the first element added `:a`; and indeed it does:
+Likewise, adding two more elements should evict two values:
 
 ```clojure
-    (-> C (assoc :z 42))
-    ;=> {:z 42, :c 3, :b 2}
+    (assoc C :x 36 :z 138)
+    ;=> {:z 138, :x 36, :b 2}
 ```
 
 Like all of the implementations in core.cache, `FIFOCache` instances operate like regular maps and are immutable. All caveats apply regarding the [proper usage patterns](./Using).
