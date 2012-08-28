@@ -16,6 +16,16 @@ Next you should create an instance of a specific cache type, optionally seeded:
 (def C (cache/fifo-cache-factory {:a 1, :b 2})
 ```
 
+To find a value in a map by its key you have a couple choices:
+
+```clojure
+(lookup C :a)
+;=> 1
+
+(:b C)
+;=> 2
+```
+
 To ensure the proper cache policies are followed for each specific type, the following `has?->hit,miss` pattern should be used:
 
 ```clojure
