@@ -19,7 +19,7 @@ Next you should create an instance of a specific cache type, optionally seeded:
 To find a value in a map by its key you have a couple choices:
 
 ```clojure
-(lookup C :a)
+(cache/lookup C :a)
 ;=> 1
 
 (:b C)
