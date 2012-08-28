@@ -14,12 +14,12 @@ To test that the build succeeded try:
 This will launch a Clojure REPL.  Try the following to exercise core.cache:
 
 ```clojure
-    (use 'clojure.core.cache)
+(use 'clojure.core.cache)
 	
-	(def c (fifo-cache-factory 1 {:a 42}))
+(def c (fifo-cache-factory 1 {:a 42}))
 	
-	(-> c (assoc :b 1) 
-	      (assoc :z 108))
+(-> c (assoc :b 1) 
+      (assoc :z 108))
 ```
 
 You should see the result `{:z 108}`.
