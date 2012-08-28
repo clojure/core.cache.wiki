@@ -58,11 +58,11 @@ Therefore, to implement a version of `LameCache`, the `defcache` usage is as fol
 
 The first step is to name the type and to provide its attributes:
 
- * `cache`: The base storage structure
-   - Should be an associative structure
-   - **Must** be the first attribute listed
-  * `ks`: A set of keys stored
-  * `threshold`: The threshold defining the point when eviction policies take effect
+* `cache`: The base storage structure
+  - Should be an associative structure
+  - **Must** be the first attribute listed
+* `ks`: A set of keys stored
+* `threshold`: The threshold defining the point when eviction policies take effect
 
 ```clojure
   (lookup [_ item]
