@@ -34,8 +34,6 @@ core.cache is a Clojure contrib library providing the following features:
 
 * Factory functions for each existing cache type
 
-core.cache is based on a library named Clache, found at http://github.com/fogus/clache that is officially deprecated..
-
 ## Places
 
 * [Source code](https://github.com/clojure/core.cache)

@@ -53,7 +53,7 @@ The LRU cache eviction policy is very simple to understand and works well in gen
 
 ### Advantages to using an LRU cache
 
-There are a few reasons why you might want to use a FIFO cache:
+There are a few reasons why you might want to use a LRU cache:
 
  * Its logic is easy to understand
  * It's reasonably fast
