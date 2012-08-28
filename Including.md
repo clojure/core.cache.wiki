@@ -1,7 +1,7 @@
 Including core.cache in your projects
 =====================================
 
-## Leiningen and Cake
+## Leiningen
 
 You can use core.cache in your [Leiningen](https://github.com/technomancy/leiningen) projects with the following `:dependencies` directive in your `project.clj` file:
 
