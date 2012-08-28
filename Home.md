@@ -29,9 +29,8 @@ core.cache is a Clojure contrib library providing the following features:
   - [Least-recently-used](./wiki/LRU)
   - [Least-used](./wiki/LU)
   - [Time-to-live](./wiki/TTL)
-  - [Naive cache](./wiki/Naive)
 
-* Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm (LIRSCache) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
+* Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm ([LIRSCache](./wiki/LIRS)) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
 
 * Factory functions for each existing cache type
 
