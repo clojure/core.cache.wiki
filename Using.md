@@ -2,40 +2,6 @@
 
 *note: see the page on [[Including]] core.cache before you begin this section*
 
-For any of the cache implementations, the pattern of usage is as follows:
-
-```clojure
-    (require '[clojure.core.cache :as cache])
-	
-    (def C (cache/fifo-cache-factory {:a 1, :b 2})
-	
-    (if (cache/has? C :c)
-      (cache/hit C :c)
-      (cache/miss C :c 42))
-	
-    ;=> {:a 1, :b 2, :c 42}
-	
-    (cache/evict C :b)
-	
-    ;=> {:a 1}
-```
-
-Using the `has?/hit/miss` pattern ensures that the thresholding and eviction logic for each implementation works properly.  **Avoid this pattern at your own risk.**
-
-## Builtin cache implementations
-
-core.cache comes with a number of builtin immutable cache implementations, including (*click through for specific information*):
-
-* [FIFO cache](./FIFO)
-* [LRU cache](./LRU)
-* [LU cache](./LU)
-* [TTL cache](./TTL)
-* [LIRS cache](./LIRS)
-* [Function-backed cache](./FN)
-* [Naive cache](./Basic)
-
-The core.cache implementations are backed by any map-like object.  Additionally, each cache implements the Clojure map behaviors and can therefore serve as special maps or even as backing stores for other cache implementations.  For caches taking a limit argument, the eviction policies tend not to apply until the limit has been exceeded.
-
 ## Basic usage pattern
 
 To use the cache implementations or extend the core.cache protocols you first need to require the proper namespace:
@@ -60,6 +26,8 @@ To ensure the proper cache policies are followed for each specific type, the fol
 	;=> {:a 1, :b 2, :c 42}
 ```
 
+Using the `has?/hit/miss` pattern ensures that the thresholding and eviction logic for each implementation works properly.  **Avoid this pattern at your own risk.**
+
 Finally, to explicitly evict an element in a cache, use the `evict` function:
 
 ```clojure
@@ -68,7 +36,21 @@ Finally, to explicitly evict an element in a cache, use the `evict` function:
 	;=> {:a 1}
 ```
 
-For specific information about eviction policies and thresholds, view the specific documentation for each cache type listed in the beginning of this page.
+For specific information about eviction policies and thresholds, view the specific documentation for each cache type listed in the next section.
+
+## Builtin cache implementations
+
+core.cache comes with a number of builtin immutable cache implementations, including (*click through for specific information*):
+
+* [FIFO cache](./FIFO)
+* [LRU cache](./LRU)
+* [LU cache](./LU)
+* [TTL cache](./TTL)
+* [LIRS cache](./LIRS)
+* [Function-backed cache](./FN)
+* [Naive cache](./Basic)
+
+The core.cache implementations are backed by any map-like object.  Additionally, each cache implements the Clojure map behaviors and can therefore serve as special maps or even as backing stores for other cache implementations.  For caches taking a limit argument, the eviction policies tend not to apply until the limit has been exceeded.
 
 ## Extending core.cache
 
