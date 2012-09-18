@@ -65,3 +65,7 @@ The core.cache implementations are backed by any map-like object.  Additionally,
 ## Extending core.cache
 
 See the section [on creating custom caches](./Extending) for more information.
+
+## Nesting cache types
+
+See the section [on composing caches](./Composing) for more information.
