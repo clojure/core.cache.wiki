@@ -60,9 +60,11 @@ There are a few reasons why you might want to use a LRU cache:
  * It's generally efficient
  * It works well with data subject to locality concerns
  * It generally performs better as the cache size increases
+ * Is fairly agile to catch up with changing access patterns
 
 ### Disadvantages to using an LRU cache
 
+ * Tends to perform poorly when elements files are accessed occassionally but consistently while other elements are accessed very frequently for a short duration and never accessed again
  * It requires more historical data to operate
  * It requires a larger cache to increase efficiency
  

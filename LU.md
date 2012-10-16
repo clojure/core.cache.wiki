@@ -1,7 +1,7 @@
 LU cache
 =========
 
-The least-used cache is a [variant of LRU](./LRU) that evicts items that are used least frequently once its threshold has been exceeded.
+The least-used cache (sometimes called "Least Frequently Used") is a [variant of LRU](./LRU) that evicts items that are used least frequently once its threshold has been exceeded.
 
 > In simple terms, the LU cache will remove the element in the cache that has been accessed the least, regardless of time.
 
@@ -57,12 +57,14 @@ The LU cache eviction policy is very simple to understand and works well in gene
 
 There are a few reasons why you might want to use an LU cache:
 
+ * Performs pretty well if access patterns rarely change
  * Its logic is easy to understand
  * It's reasonably fast
  * It works well with data subject to temporal locality concerns
 
 ### Disadvantages to using an LU cache
 
+ * It performs poorly when access patterns change
  * It requires some historical data to operate
  * It requires a larger cache to increase efficiency
  
