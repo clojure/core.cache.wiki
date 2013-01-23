@@ -34,6 +34,8 @@ core.cache is a Clojure contrib library providing the following features:
 
 * Factory functions for each existing cache type
 
+*The implementation of core.cache is based on and heavily influenced by the excellent ['Memoize done right'](http://kotka.de/blog/2010/03/memoize_done_right.html) by Meikel Brandmeyer*
+
 ## Places
 
 * [Source code](https://github.com/clojure/core.cache)
