@@ -4,7 +4,7 @@ core.cache
 ## Table of Topics
 
 * Overview (this page)
-* [Including core.cache in your projects](Including)
+* [Including core.cache in your projects](./wiki/Including)
 * [Example usages of core.cache](./wiki/Using)
 * [Composing caches](./wiki/Composing)
 * [Creating custom caches](./wiki/Extending)
