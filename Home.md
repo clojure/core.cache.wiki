@@ -25,7 +25,7 @@ core.cache is a Clojure contrib library providing the following features:
 * A `defcache` macro for hooking your `CacheProtocol` implementations into the Clojure associative data capabilities.
 
 * Implementations of some common caching strategies, including:
-  - [First-in-first-out](./FIFO)
+  - [First-in-first-out](./wiki/FIFO)
   - [Least-recently-used](./wiki/LRU)
   - [Least-used](./wiki/LU)
   - [Time-to-live](./wiki/TTL)
