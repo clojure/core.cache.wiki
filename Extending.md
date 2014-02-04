@@ -22,7 +22,7 @@ The best place to start when attempting to create your own cache implementations
    the 2-arg case.  Retrieve the value associated with `e` if it exists,
    else `not-found` in the 3-arg case.")
   (has?    [cache e]
-   "Checks if the cache contains a value associtaed with `e`")
+   "Checks if the cache contains a value associated with `e`")
   (hit     [cache e]
    "Is meant to be called if the cache is determined to contain a value
    associated with `e`")
@@ -37,7 +37,7 @@ The best place to start when attempting to create your own cache implementations
    own type."))
 ```
 
-The commentary on the cache protocol is fairly straight-forward, but there are subtlties in play that I will discuss herein.  
+The commentary on the cache protocol is fairly straight-forward, but there are subtleties in play that I will discuss herein.  
 
 The defcache convenience macro
 ------------------------------
@@ -100,7 +100,7 @@ The `hit` method in this case is trivial, it just returns the instance itself.  
                       threshold)))))
 ```
 
-The `miss` method is where all the action takes place.  That is, if the size of the base `cache` is less than the `threshold` then the cached value is staored in the base `cache` and its key in the `ks` set.  However, if the threshold was breached then the first key in the `ks` set is removed from the base `cache` and `ks` and a new `LameCache` instance is returned with the new key and value added to `cache` and `ks`.
+The `miss` method is where all the action takes place.  That is, if the size of the base `cache` is less than the `threshold` then the cached value is stored in the base `cache` and its key in the `ks` set.  However, if the threshold was breached then the first key in the `ks` set is removed from the base `cache` and `ks` and a new `LameCache` instance is returned with the new key and value added to `cache` and `ks`.
 
 ```clojure
   (evict [_ key]
