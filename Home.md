@@ -4,11 +4,11 @@ core.cache
 ## Table of Topics
 
 * Overview (this page)
-* [Including core.cache in your projects](./wiki/Including)
-* [Example usages of core.cache](./wiki/Using)
-* [Composing caches](./wiki/Composing)
-* [Creating custom caches](./wiki/Extending)
-* [Building core.cache](./wiki/Building)
+* [Including core.cache in your projects](./Including)
+* [Example usages of core.cache](./Using)
+* [Composing caches](./Composing)
+* [Creating custom caches](./Extending)
+* [Building core.cache](./Building)
 
 ## The problem
 
@@ -25,12 +25,12 @@ core.cache is a Clojure contrib library providing the following features:
 * A `defcache` macro for hooking your `CacheProtocol` implementations into the Clojure associative data capabilities.
 
 * Implementations of some common caching strategies, including:
-  - [First-in-first-out](./wiki/FIFO)
-  - [Least-recently-used](./wiki/LRU)
-  - [Least-used](./wiki/LU)
-  - [Time-to-live](./wiki/TTL)
+  - [First-in-first-out](./FIFO)
+  - [Least-recently-used](./LRU)
+  - [Least-used](./LU)
+  - [Time-to-live](./TTL)
 
-* Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm ([LIRSCache](./wiki/LIRS)) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
+* Implementation of an efficient buffer replacement policy based on the *low inter-reference recency set* algorithm ([LIRSCache](./LIRS)) described in the [LIRS](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.116.2184) paper
 
 * Factory functions for each existing cache type
 
