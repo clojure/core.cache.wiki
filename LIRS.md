@@ -8,7 +8,7 @@ The low inter-reference recency set cache is one that, like [LRU](./LRU), uses r
 General usage
 -------------
 
-To create a core.cache `LRUCache` instance you can do the following:
+To create a core.cache `LIRSCache` instance you can do the following:
 
 ```clojure
     (ns your.lib 
