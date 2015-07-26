@@ -94,9 +94,9 @@ The `hit` method in this case is trivial, it just returns the instance itself.  
                     (conj ks item)
                     threshold)
         (let [new-cache (dissoc cache (first ks))
-              new-keys  (dissoc ks item)]
+              new-keys  (rest ks)]
           (LameCache. (assoc new-cache item result)
-                      (conj item new-keys)
+                      (conj new-keys item)
                       threshold)))))
 ```
 
