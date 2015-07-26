@@ -19,7 +19,7 @@ To create a core.cache `FIFOCache` instance you should *always* use its associat
 
 *note: the default `:threshold` value is 32*
 
-The cache instance `C` is initialized with the seed map `{:a 1, :b 2, :c 3}` and a queue threshold of `3`,  For your own purposes `2` is probably too small, but it's fine for the purpose of illustration.  Since the queue threshold was set to `3` adding one more element should evict the first element added `:a`; and indeed it does:
+The cache instance `C` is initialized with the seed map `{:a 1, :b 2, :c 3}` and a queue threshold of `3`,  For your own purposes `3` is probably too small, but it's fine for the purpose of illustration.  Since the queue threshold was set to `3` adding one more element should evict the first element added `:a`; and indeed it does:
 
 ```clojure
     (assoc C :d 42)
