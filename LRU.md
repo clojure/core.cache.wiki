@@ -36,7 +36,7 @@ At this point the operation of the LRU cache looks exactly the same at the FIFO 
 ```clojure
     (-> C (assoc :a 1) 
           (assoc :b 2) 
-          (.hit :a)       ;; ensure :a is used most recently
+          (cache/hit :a)       ;; ensure :a is used most recently
           (assoc :c 3))
     
     ;=> {:a 1, :c 3}
