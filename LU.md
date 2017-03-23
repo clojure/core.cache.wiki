@@ -36,9 +36,9 @@ At this point the operation of the LU cache looks exactly the same at the FIFO c
 ```clojure
     (-> C (assoc :a 1) 
           (assoc :b 2)
-          (.hit :b)
-          (.hit :b)
-          (.hit :a)       ;; ensure :a is used most recently
+          (cache/hit :b)
+          (cache/hit :b)
+          (cache/hit :a)       ;; ensure :a is used most recently
           (assoc :c 3))
     
     ;=> {:c 3, :b 2}
