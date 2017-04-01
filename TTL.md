@@ -11,13 +11,13 @@ General usage
 To create a core.cache `TTLCache` instance you should *always* use its associated constructor function `ttl-cache-factory` with an optional `:ttl` parameter:
 
 ```clojure
-    (ns your.lib 
-      (:require [clojure.core.cache :as cache]))
-	
-    (def C (cache/ttl-cache-factory {} :ttl 1000))
-    
-    (-> C (assoc :a 1) (assoc :b 2))
-	;=> {:a 1, :b 2}
+(ns your.lib
+  (:require [clojure.core.cache :as cache]))
+
+(def C (cache/ttl-cache-factory {} :ttl 1000))
+
+(-> C (assoc :a 1) (assoc :b 2))
+    ;=> {:a 1, :b 2}
 ```
 
 *note: the default `:ttl` value is 2 seconds*
@@ -25,13 +25,13 @@ To create a core.cache `TTLCache` instance you should *always* use its associate
 At this point the cache is fresh and younger than one second (that is, depending on how fast you read), but if you execute yet another call the story will change:
 
 ```clojure
-    (def sleepy #(do (Thread/sleep %2) %))
-    
-    (-> C (assoc :a 1) 
-	      (assoc :b 2)
-		  (sleepy 1500)
-	      (assoc :c 3))
-	;=> {:c 3}
+(def sleepy #(do (Thread/sleep %2) %))
+
+(-> C (assoc :a 1)
+    (assoc :b 2)
+    (sleepy 1500)
+    (assoc :c 3))
+    ;=> {:c 3}
 ```
 
 At this point the operation of the TTL cache is exposed.  As you see, sleeping in between adding the keys `:a` and `:b` causes them to be evicted on the next insertion.
