@@ -16,6 +16,8 @@ Next you should create an instance of a specific cache type, optionally seeded:
 (def C (cache/fifo-cache-factory {:a 1, :b 2}))
 ```
 
+Note that caches are immutable.  To actually use it, you need to put it somewhere you can give it a lifecyle (see below “Putting it together”).
+
 To find a value in a map by its key you have a couple choices:
 
 ```clojure
@@ -47,6 +49,25 @@ Finally, to explicitly evict an element in a cache, use the `evict` function:
 ```
 
 For specific information about eviction policies and thresholds, view the specific documentation for each cache type listed in the next section.
+
+## Putting it together
+
+The simplest way to get a cache that actually changes is to put it into an atom:
+
+```clojure
+(defonce cache-store (atom (cache/lru-cache-factory {})))
+```
+
+Now, assuming that you have a function `retrieve-data` which actually gets your data, you do the has?-hit-miss triad in a transaction, then lookup on the returned cache:
+
+```clojure
+(defn get-data [key]
+  (cache/lookup (swap! cache-store
+                       #(if (cache/has? % key)
+                          (cache/hit % key)
+                          (cache/miss % key (retrieve-data key))))
+                key))
+```
 
 ## Builtin cache implementations
 
