@@ -38,7 +38,7 @@ To ensure the proper cache policies are followed for each specific type, the fol
 ;=> {:a 1, :b 2, :c 42}
 ```
 
-Using the `has?/hit/miss` pattern ensures that the thresholding and eviction logic for each implementation works properly.  **Avoid this pattern at your own risk.**
+Using the `has?/hit/miss` pattern ensures that the thresholding and eviction logic for each implementation works properly. The `through` and `through-cache` functions in `clojure.core.cache` encapsulate this logic to make it easier to follow this pattern.  **Avoid this pattern at your own risk.**
 
 Finally, to explicitly evict an element in a cache, use the `evict` function:
 
@@ -52,7 +52,7 @@ For specific information about eviction policies and thresholds, view the specif
 
 ## Putting it together
 
-The simplest way to get a cache that actually changes is to put it into an atom:
+A simple way to get a cache that actually changes is to put it into an atom:
 
 ```clojure
 (defonce cache-store (atom (cache/lru-cache-factory {})))
@@ -68,6 +68,27 @@ Now, assuming that you have a function `retrieve-data` which actually gets your 
                           (cache/miss % key (retrieve-data key))))
                 key))
 ```
+
+Be aware that `swap!` can retry so it's possible this may call `retrieve-data` multiple times. In the pathological case, this could cause a [cache stampede](https://en.wikipedia.org/wiki/Cache_stampede). It's also possible for the above to return `nil` rather than a newly-computed value because `cache/lookup` can cause invalidation in some cache implementations (such as TTL) -- so the inner `cache/has?` call succeeds, and the `swap!` returns the "hit" cache, but then the `cache/lookup` call fails because the item has expired since the `cache/has?` call!
+
+The `clojure.core.cache.wrapped` namespace addresses all of this.
+
+## `clojure.core.cache.wrapped`
+
+This namespace has an identical set of functions to `clojure.core.cache` but they all traffic in terms of caches wrapped in atoms.
+
+```clojure
+(require '[clojure.core.cache.wrapped :as cw])
+
+(defonce cache-store (cw/lru-cache-factory {})) ; factory returns new cache wrapped in atom
+
+(defn get-data [key]
+  (cw/lookup-or-miss cache-store key retrieve-data))
+```
+
+Behind the scenes, `cw/lookup-or-miss` is similar to the code above except that it guarantees `retrieve-data` is only called at most once, and it automatically retries the whole operation if the outer lookup causes cache invalidation.
+
+All the factory functions in the wrapped namespace return new caches wrapped in atoms. All the other API functions in the wrapped namespace accept an atom containing a cache and perform `swap!` on it if the operation is mutating (e.g., `evict`, `hit`, `miss`, `seed`, `through`, `through-cache` -- thus they return the updated cache value itself). `lookup` accepts an atom containing a cache and returns the associated value from the cache. `has?` accepts an atom containing a cache and return a Boolean indicating the presence of the item in the cache.
 
 ## Builtin cache implementations
 
