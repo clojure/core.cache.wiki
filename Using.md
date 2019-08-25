@@ -67,6 +67,10 @@ Now, assuming that you have a function `retrieve-data` which actually gets your 
                           (cache/hit % key)
                           (cache/miss % key (retrieve-data key))))
                 key))
+;; or
+(defn get-data [key]
+  (cache/lookup (swap! cache-store cache/through-cache key retrieve-data)
+                key))
 ```
 
 Be aware that `swap!` can retry so it's possible this may call `retrieve-data` multiple times. In the pathological case, this could cause a [cache stampede](https://en.wikipedia.org/wiki/Cache_stampede). It's also possible for the above to return `nil` rather than a newly-computed value because `cache/lookup` can cause invalidation in some cache implementations (such as TTL) -- so the inner `cache/has?` call succeeds, and the `swap!` returns the "hit" cache, but then the `cache/lookup` call fails because the item has expired since the `cache/has?` call!
